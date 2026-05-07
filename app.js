@@ -6,6 +6,7 @@ const peopleInput = document.querySelector("#people");
 const tipBtns = document.querySelectorAll(".tip__btn");
 const tipAmountDisplay = document.querySelector(".tip__amount > h3");
 const totalAmountDisplay = document.querySelector(".total__amount > h3");
+const themeToggle = document.querySelector("#theme-toggle");
 
 // Error message
 const billError = document.querySelector(".error__bill");
@@ -116,4 +117,23 @@ form.addEventListener("keyup", () => {
 // Reset form when reset button is clicked
 resetBtn.addEventListener("click", () => {
   window.location.reload();
+});
+
+// Load saved theme
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-theme");
+  themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Toggle theme
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-theme");
+
+  if (document.body.classList.contains("dark-theme")) {
+    localStorage.setItem("theme", "dark");
+    themeToggle.textContent = "☀️ Light Mode";
+  } else {
+    localStorage.setItem("theme", "light");
+    themeToggle.textContent = "🌙 Dark Mode";
+  }
 });

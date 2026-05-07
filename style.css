@@ -20,12 +20,22 @@
   --white: hsl(0, 0%, 100%);
 }
 
+.dark-theme {
+  --very-dark-cyan: hsl(183, 100%, 10%);
+  --dark-grayish-cyan: hsl(186, 14%, 65%);
+  --grayish-cyan: hsl(184, 14%, 75%);
+  --light-grayish-cyan: hsl(183, 50%, 12%);
+  --very-light-grayish-cyan: hsl(183, 40%, 18%);
+  --white: hsl(0, 0%, 100%);
+}
 body {
   font-family: "Space Mono", monospace;
   font-weight: 700;
   font-style: normal;
   min-height: 100vh;
   background-color: var(--light-grayish-cyan);
+  color: var(--white);
+  transition: all 0.3s ease;
 }
 
 input {
@@ -298,4 +308,22 @@ label {
 
 .bill__results button:hover {
   background-color: var(--light-grayish-cyan);
+}
+
+#theme-toggle {
+  display: block;
+  margin: 1rem auto;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--very-dark-cyan);
+  color: var(--white);
+  cursor: pointer;
+  font-weight: 700;
+  font-family: "Space Mono", monospace;
+  transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+  opacity: 0.9;
 }
