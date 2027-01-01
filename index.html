@@ -51,9 +51,17 @@
             <div class="bill__input--people">
               <div class="wrapper">
                 <label for="people">Number of People</label>
-                <span class="error__people"></span>
+                <span class="error__people" id="people-error" aria-live="polite"></span>
               </div>
-              <input type="number" id="people" placeholder="0" />
+              <input
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                id="people"
+                placeholder="0"
+                aria-describedby="people-error"
+              />
             </div>
           </form>
         </div>
