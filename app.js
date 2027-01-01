@@ -25,6 +25,12 @@ tipBtns.forEach((btn) => {
 
 let tip = 0;
 
+// Return a valid people count, or null when the value is not a positive integer.
+const getValidPeopleCount = () => {
+  const people = Number(peopleInput.value);
+  return Number.isInteger(people) && people > 0 ? people : null;
+};
+
 // Get tip value from tip buttons
 tipBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -32,24 +38,25 @@ tipBtns.forEach((btn) => {
     tipInput.value = "";
     tip = parseFloat(btn.textContent.split("%")[0]);
 
-    // Calculate tip amount when tip button is clicked
-    if (billInput.value > 0 && peopleInput.value > 0) {
+    // Calculate only when the people count is valid
+    if (billInput.value > 0 && getValidPeopleCount() !== null) {
       calculateTip();
     }
   });
 });
 
 // Get tip value from custom tip input field
-tipInput.addEventListener("keyup", () => {
+tipInput.addEventListener("input", () => {
   // Remove active class from tip buttons
   tipBtns.forEach((btn) => btn.classList.remove("active"));
 
-  // Update tip amount when custom tip input field is not empty
+  // Update tip value from the custom tip input field
   if (tipInput.value < 0) {
     tipInput.style.outline = "2px solid var(--soft-red)";
     tip = 0;
   } else if (!tipInput.value) {
     tip = 0;
+    tipInput.style.outline = "none";
   } else {
     tip = parseFloat(tipInput.value);
     tipInput.style.outline = "none";
@@ -59,32 +66,46 @@ tipInput.addEventListener("keyup", () => {
 // Calculate tip amount
 const calculateTip = () => {
   const bill = parseFloat(billInput.value).toFixed(2);
-  const people = parseFloat(peopleInput.value);
+  const people = getValidPeopleCount();
+
+  // Do not calculate with an invalid people count.
+  if (people === null) {
+    tipAmountDisplay.textContent = "$0.00";
+    totalAmountDisplay.textContent = "$0.00";
+    return;
+  }
 
   const tipAmount = (bill * (tip / 100)) / people;
   const totalAmount = bill / people + tipAmount;
 
-  //   Display tip amount
+  // Display tip amount
   tipAmountDisplay.textContent = `$${tipAmount.toFixed(2)}`;
 
-  //   Display total amount
+  // Display total amount
   totalAmountDisplay.textContent = `$${totalAmount.toFixed(2)}`;
 };
 
-// Calculate tip amount on keyup
-form.addEventListener("keyup", () => {
-  if (!peopleInput.value) {
+// Validate inputs and recalculate whenever a field changes.
+form.addEventListener("input", () => {
+  const peopleValue = peopleInput.value;
+  const people = Number(peopleValue);
+  const validPeopleCount = getValidPeopleCount() !== null;
+
+  if (!peopleValue || people === 0) {
     peopleInput.style.outline = "2px solid var(--soft-red)";
     peopleError.textContent = "Can't be zero";
-  } else if (peopleInput.value < 0) {
+  } else if (people < 0) {
     peopleInput.style.outline = "2px solid var(--soft-red)";
     peopleError.textContent = "Can't be negative";
+  } else if (!Number.isInteger(people)) {
+    peopleInput.style.outline = "2px solid var(--soft-red)";
+    peopleError.textContent = "Must be a whole number";
   } else {
     peopleInput.style.outline = "none";
     peopleError.textContent = "";
   }
 
-  if (!billInput.value) {
+  if (!billInput.value || Number(billInput.value) === 0) {
     billInput.style.outline = "2px solid var(--soft-red)";
     billError.textContent = "Can't be zero";
   } else if (billInput.value < 0) {
@@ -95,20 +116,19 @@ form.addEventListener("keyup", () => {
     billError.textContent = "";
   }
 
-  // Set display to zero when bill and people input fields are empty
+  // Clear stale results whenever an input is invalid.
   if (
     !billInput.value ||
-    billInput.value < 0 ||
-    !peopleInput.value ||
-    peopleInput.value < 0 ||
+    billInput.value <= 0 ||
+    !validPeopleCount ||
     tipInput.value < 0
   ) {
     tipAmountDisplay.textContent = "$0.00";
     totalAmountDisplay.textContent = "$0.00";
   }
 
-  // Calculate tip amount when bill and people input fields are not empty
-  if (billInput.value > 0 && peopleInput.value > 0 && tipInput.value >= 0) {
+  // Calculate only with a positive bill and a positive integer people count.
+  if (billInput.value > 0 && validPeopleCount && tipInput.value >= 0) {
     calculateTip();
   }
 });
