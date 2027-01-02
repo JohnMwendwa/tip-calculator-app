@@ -20,12 +20,22 @@
   --white: hsl(0, 0%, 100%);
 }
 
+:root[data-theme="dark"] {
+  --very-dark-cyan: hsl(183, 45%, 8%);
+  --dark-grayish-cyan: hsl(184, 12%, 72%);
+  --grayish-cyan: hsl(184, 12%, 68%);
+  --light-grayish-cyan: hsl(183, 35%, 10%);
+  --very-light-grayish-cyan: hsl(183, 28%, 17%);
+  --white: hsl(183, 22%, 21%);
+}
+
 body {
   font-family: "Space Mono", monospace;
   font-weight: 700;
   font-style: normal;
   min-height: 100vh;
   background-color: var(--light-grayish-cyan);
+  transition: background-color 0.25s ease;
 }
 
 input {
@@ -83,6 +93,28 @@ main > h1 {
   text-align: center;
 }
 
+/* Theme toggle */
+.theme-toggle {
+  justify-self: center;
+  margin-top: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--dark-grayish-cyan);
+  border-radius: 999px;
+  background: var(--very-dark-cyan);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: var(--strong-cyan);
+  border-color: var(--strong-cyan);
+  color: var(--very-dark-cyan);
+}
+
 /* Card */
 .card {
   display: grid;
@@ -92,8 +124,9 @@ main > h1 {
   border-radius: 1.5rem 1.5rem 0 0;
   box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
   padding: 2rem;
-  margin-top: 3rem;
+  margin-top: 2rem;
   max-width: 60rem;
+  transition: background-color 0.25s ease;
 }
 
 @media screen and (min-width: 640px) {

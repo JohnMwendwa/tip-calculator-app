@@ -117,3 +117,24 @@ form.addEventListener("keyup", () => {
 resetBtn.addEventListener("click", () => {
   window.location.reload();
 });
+
+// Theme toggle: restore the saved preference and persist future changes.
+const themeToggle = document.querySelector("#theme-toggle");
+const savedTheme = localStorage.getItem("theme") || "light";
+
+const applyTheme = (theme) => {
+  document.documentElement.dataset.theme = theme;
+  const nextTheme = theme === "dark" ? "light" : "dark";
+  themeToggle.textContent = `${nextTheme[0].toUpperCase()}${nextTheme.slice(1)} mode`;
+  themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+  themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+};
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", nextTheme);
+  applyTheme(nextTheme);
+});
